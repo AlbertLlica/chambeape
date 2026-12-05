@@ -1,0 +1,27 @@
+{
+  "name": "@chambea/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "tarea": "tsx src/tarea.ts",
+    "importar": "tsx src/importar.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@chambea/core": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "node-cron": "4.6.0",
+    "tsx": "4.23.15",
+    "unpdf": "1.8.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    "./programador": "./src/programador.ts"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+.next
+.data
+.env
+.env.local
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+.vercel
+
+# Volcado de datos para la demo en Vercel (34 MB)
+apps/web/data/

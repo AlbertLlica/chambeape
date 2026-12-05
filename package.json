@@ -1,0 +1,24 @@
+{
+  "name": "chambeape",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm db:migrate && pnpm db:seed && pnpm --filter @chambea/web dev",
+    "build": "pnpm --filter @chambea/web build",
+    "start": "pnpm --filter @chambea/web start",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @chambea/core db:generate",
+    "db:migrate": "pnpm --filter @chambea/core db:migrate",
+    "db:seed": "pnpm --filter @chambea/core db:seed",
+    "db:seed:demo": "pnpm --filter @chambea/core db:seed -- --demo",
+    "db:limpiar-demo": "pnpm --filter @chambea/core db:limpiar-demo",
+    "worker": "pnpm --filter @chambea/worker start",
+    "tarea": "pnpm --filter @chambea/worker tarea",
+    "importar": "pnpm --filter @chambea/worker importar",
+    "db:reprocesar": "pnpm --filter @chambea/core db:reprocesar",
+    "test": "pnpm --filter @chambea/core test"
+  }
+}

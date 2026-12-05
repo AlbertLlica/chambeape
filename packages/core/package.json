@@ -1,0 +1,42 @@
+{
+  "name": "@chambea/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./db": "./src/db.ts",
+    "./ingesta": "./src/ingesta.ts",
+    "./email": "./src/email.ts",
+    "./cv": "./src/cv.ts",
+    "./ubigeo": "./src/ubigeo.ts",
+    "./documentos": "./src/documentos.ts",
+    "./coincidencias": "./src/coincidencias.ts",
+    "./telegram": "./src/telegram.ts",
+    "./compatibilidad": "./src/compatibilidad.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/scripts/migrar.ts",
+    "db:seed": "tsx src/scripts/semilla.ts",
+    "db:limpiar-demo": "tsx src/scripts/limpiar-demo.ts",
+    "typecheck": "tsc -p .",
+    "test": "tsx --test test/*.test.ts",
+    "db:reprocesar": "tsx src/scripts/reprocesar.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.12",
+    "drizzle-orm": "0.45.4",
+    "mammoth": "^1.13.0",
+    "postgres": "3.4.9",
+    "unpdf": "1.8.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

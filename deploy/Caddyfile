@@ -1,0 +1,32 @@
+# Bloque para añadir al Caddyfile del droplet (si ya usas Caddy para otros proyectos).
+# Con Cloudflare en modo proxy usa SSL "Full (strict)".
+#
+# IMPORTANTE: X-Real-IP sale de CF-Connecting-IP. Si el droplet acepta tráfico que NO viene de
+# Cloudflare, esa cabecera se puede falsear y saltarse los límites por IP de la app.
+# Cierra 80/443 a todo lo que no sea Cloudflare: deploy/firewall-cloudflare.sh
+chambea.pe, www.chambea.pe {
+	encode zstd gzip
+	@www host www.chambea.pe
+	redir @www https://chambea.pe{uri} permanent
+
+	# Subida de CV: 5 MB + cabecera multipart. Todo lo demás es mucho más pequeño.
+	request_body {
+		max_size 6MB
+	}
+
+	# Escáneres automáticos (WordPress, .env, .git…): respuesta inmediata sin tocar Node.
+	@basura path_regexp basura (?i)(^/\.(env|git|svn|hg|ht|aws|DS_Store)|wp-admin|wp-login|wp-content|xmlrpc\.php|\.php$)
+	respond @basura 404
+
+	header {
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3010 {
+		header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 60s
+		}
+	}
+}
